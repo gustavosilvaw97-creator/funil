@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Funil de vendas OLLI</title>
+<meta name="description" content="Funil de vendas da Oficina OLLI, do anúncio à venda. Demonstração com clientes de exemplo.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Funil de vendas OLLI"><meta property="og:description" content="Do anúncio à venda, tudo em um painel."><meta property="og:image" content="https://funil.oficinaolli.com/img/hotel.jpg"><meta property="og:type" content="website">
+<link rel="icon" href="logo.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#171717;--ink:#f4f7fb;--mut:#bababa;--line:#343434;--em:#ffcc00;--olli:#ffcc00;--red:#ff97a0;--ok:#36cfa9;
+--vidro:linear-gradient(155deg,#252525f2,#191919f2 60%);--borda:1px solid #414141;--luz:inset 0 1px 0 #ffffff17,0 12px 30px #0005}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{background:#0e0e0e;scroll-padding-top:20px}
+body{margin:0;color:var(--ink);font:16px/1.5 Figtree,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(46% 40% at 0 100%,#4a2c0b,transparent),radial-gradient(56% 50% at 100% 0,#2d2d2d,transparent),#0e0e0e}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{line-height:1.12;font-weight:700;overflow-wrap:anywhere}h2{font-size:20px}h3{font-size:17px}ul{list-style:none;padding:0}
+button,input,select,textarea{font:inherit;color:inherit}a{color:inherit}
+button,.bt{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid #5b5b5b;background:#262626;padding:8px 15px;font-weight:600;text-decoration:none;display:inline-grid;place-items:center;text-align:center}
+button:hover,.bt:hover{border-color:var(--olli)}button:disabled{opacity:.5;cursor:default}
+.pr{background:linear-gradient(160deg,#ffdc4d,#f7b500);color:#1c1200;border-color:#ffe48a;font-weight:700}.am{background:linear-gradient(160deg,#ffdc4d,#f7a823);color:#1c1200;border-color:#ffe48a;font-weight:700}
+.lk{border:0;background:none;padding:0;min-height:0;display:inline;text-align:start;text-decoration:underline;text-decoration-color:#7a7a7a;text-underline-offset:3px;border-radius:3px}
+input,select,textarea{min-height:44px;font-size:16px;border:1px solid #525252;border-radius:12px;background:#141414;padding:8px 12px;width:100%}textarea{min-height:92px;resize:vertical}select option{background:#171717}
+label{display:grid;gap:5px;font-size:15px;font-weight:600;align-content:start}label>:is(input,select,textarea){font-weight:500}label small{font-weight:400;color:var(--mut);font-size:13.5px}
+:focus-visible{outline:3px solid #8fd0ff;outline-offset:2px}
+.band{max-width:1400px;margin:auto;padding-inline:clamp(16px,2vw,28px)}.mut{color:var(--mut)}.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.scroll{overflow-x:auto}.n{font-variant-numeric:tabular-nums lining-nums}.ruim{color:var(--red);font-weight:600}
+.vd,.passos section,#tCon,#tCam{background:var(--vidro);border:var(--borda);border-radius:20px;box-shadow:var(--luz)}.vd{padding:18px}
+.so-leitura .escreve{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.topo .band{display:flex;align-items:center;gap:14px;padding-block:18px 16px}.marca{height:44px;width:auto;flex:none}.topo .nm{line-height:1.25}.topo .nm b{font-size:21px;display:block}.topo .nm span{font-size:14px;color:var(--mut)}
+#fBusca{flex:0 1 360px;margin-inline:auto;position:relative}#fBusca input{border-radius:99px;padding-inline-start:44px;background:#232323e6}#fBusca svg{position:absolute;left:15px;top:11px;width:22px;height:22px}
+.topo select{width:auto;max-width:150px;border-radius:99px;background:#232323}.topo .am{border-radius:99px}#sino{position:relative;width:46px;padding:0;border-radius:50%;flex:none}#sino svg{width:22px;height:22px}#sino b{position:absolute;right:-4px;top:-5px;min-width:22px;height:22px;border-radius:99px;background:#ff9d2e;color:#1c1000;font-size:13px;line-height:22px;padding-inline:5px}
+.tr{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#nav a{display:grid;justify-items:center;gap:5px;text-decoration:none;font-size:13.5px;font-weight:600;color:#c6d2e0;padding:12px 2px;border-radius:16px}#nav svg{width:25px;height:25px}
+#nav a[aria-current]{color:#ffcf3a;background:linear-gradient(135deg,#7a4a0cd9,#2b1d10b3);box-shadow:inset 0 0 0 1px #8a5a17}
+@media(min-width:861px){body{padding-inline-start:112px}#nav{position:fixed;inset:92px auto 18px 18px;width:92px;padding:7px;display:grid;gap:8px;align-content:start;overflow-y:auto;background:linear-gradient(180deg,#1f1f1f97,#171717f2);border:var(--borda);border-radius:20px}.topo .band{margin-inline-start:-94px;max-width:none}}
+@media(max-width:1080px){.topo .nm{display:none}}
+@media(max-width:860px){body{padding-bottom:104px}#nav{position:fixed;inset:auto 10px calc(10px + env(safe-area-inset-bottom,0px));z-index:6;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:7px;background:#181818;border:var(--borda);border-radius:26px;box-shadow:0 -4px 30px #000a}#nav a{font-size:13px;padding:9px 0;letter-spacing:-.02em}#aviso{bottom:112px!important}.topo .band{flex-wrap:wrap;gap:10px}#fBusca{order:5;flex:1 1 100%}.topo .marca{margin-inline-end:auto}.topo select{max-width:108px;padding-inline:10px 4px}}
+</style>
+<p id="demo">Demonstração com clientes e números de exemplo. Pode clicar em tudo: nada fica salvo.</p>
+<style>#demo{background:var(--olli);color:#1a1400;text-align:center;font-weight:600;font-size:15px;padding:7px 16px}@media(min-width:861px){#demo{margin-inline-start:-112px}#nav{top:128px!important}}</style>
+<header class="topo"><div class="band">
+ <svg class="marca" viewBox="0 1 2318 1786" role="img" aria-label="OLLI"><g id="olli"><path fill="#ffcc00" d="M 1.2 1 L 234.6 1 L 234.6 1351.1 C 234.6 1462.8 325.3 1553.5 437.0 1553.5 L 762.4 1553.5 L 762.4 1786.9 L 1.2 1786.9 Z M 630.1 234.3 C 737.5 239.2 823.3 327.9 823.3 436.5 L 823.3 1786.9 L 1056.6 1786.9 L 1056.6 1 L 295.4 1 L 295.4 234.3 Z M 630.1 234.3 "></path><g fill="currentColor" transform="translate(1260,-591)"><path d="M 245.9 1885.5 C 290.1 1885.5 330.9 1896.4 368.4 1918.2 C 405.6 1940.8 435.5 1970.9 457.9 2008.3 C 479.9 2046.1 490.9 2087.1 490.9 2131.6 C 490.9 2175.8 479.9 2216.8 457.9 2254.7 C 435.3 2292.5 405.4 2322.3 368.4 2344.4 C 331.3 2366.6 290.5 2377.6 245.9 2377.6 C 231.0 2377.6 216.6 2376.4 202.6 2374.1 C 188.7 2371.6 175.2 2368.1 162.4 2363.2 C 149.5 2358.3 136.6 2352.0 123.7 2344.3 C 105.3 2333.4 88.6 2320.6 73.8 2306.0 C 58.9 2291.2 45.7 2274.0 34.2 2254.2 C 12.2 2216.4 1.2 2175.6 1.2 2131.6 C 1.2 2087.9 12.2 2046.9 34.2 2008.3 C 45 1989.8 57.7 1972.9 72.9 1957.8 C 87.9 1942.8 104.8 1929.6 123.7 1918.2 C 160.6 1896.4 201.3 1885.5 245.9 1885.5 Z M 245.8 1944.6 C 213 1944.6 181.9 1952.9 152.8 1969.6 C 123.4 1987.4 100.7 2010.4 84.6 2038.5 C 67.6 2066.7 59.1 2097.7 59.1 2131.6 C 59.1 2165.5 67.6 2196.4 84.6 2224.7 C 100.9 2253.2 123.6 2275.9 152.8 2293.0 C 181.5 2310.0 212.5 2318.5 245.8 2318.5 C 279.6 2318.5 310.9 2310.0 339.8 2293.0 C 368.5 2276.3 391.0 2253.6 407.4 2224.7 C 423.7 2196.2 431.8 2165.3 431.8 2131.6 C 431.8 2106.0 427.1 2081.8 417.8 2059.0 C 408.7 2037.1 395.4 2017.3 377.7 1999.6 C 359.8 1981.7 339.8 1968.0 317.9 1958.6 C 294.3 1949.3 270.3 1944.6 245.8 1944.6 "></path><path d="M 528.2 1903.2 L 587.8 1903.2 L 587.8 2300.3 L 722.9 2300.3 L 722.9 2360.0 L 528.2 2360.0 Z M 528.2 1903.2 "></path><path d="M 996.9 1903.2 L 1056.6 1903.2 L 1056.6 2360.0 L 996.9 2360.0 Z M 996.9 1903.2 "></path><path d="M 758.1 1903.2 L 817.8 1903.2 L 817.8 2300.3 L 952.8 2300.3 L 952.8 2360.0 L 758.1 2360.0 Z M 758.1 1903.2 "></path></g></g></svg><p class="nm"><b>Funil de vendas</b><span>Do anúncio à venda</span></p>
+ <form id="fBusca" role="search"><svg class="tr" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><input type="search" id="gB" placeholder="Buscar cliente ou telefone" aria-label="Buscar cliente"></form>
+ <button type="button" id="sino" data-a="sino" aria-label="Pendências"><svg class="tr" viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 20.500h4"/></svg><b id="sinoN" hidden></b></button><select id="quem" aria-label="Quem está usando"></select><button type="button" class="am escreve" data-a="novoLead">Novo lead</button>
+</div></header>
+<nav id="nav" aria-label="Partes do gerenciador">
+ <a href="#painel"><svg class="tr" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-5h4v5"/></svg>Painel</a>
+ <a href="#funil"><svg class="tr" viewBox="0 0 24 24"><path d="M3.5 5h17L14 12.6V19l-4 1.6v-8z"/></svg>Funil</a>
+ <a href="#contatos"><svg class="tr" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.8 20c.4-3.8 2.8-5.6 6.2-5.6s5.8 1.8 6.2 5.6M15.6 5.4a3.4 3.4 0 0 1 0 6.3M17.6 14.8c2.1.6 3.3 2.3 3.6 5.2"/></svg>Contatos</a>
+ <a href="#campanhas"><svg class="tr" viewBox="0 0 24 24"><path d="M4 10v4.5h3.5L17 19V5.5L7.5 10zM7.5 14.5 9 20h2.6l-1-4M20 10.5V14"/></svg>Anúncios</a>
+ <a href="#equipe"><svg class="tr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r=".6"/></svg>Metas</a></nav>
+<p id="estado" class="band" role="status" style="padding-block:18px">Carregando o gerenciador…</p>
+
+<style>
+.casa{display:grid;grid-template-columns:minmax(290px,340px) minmax(0,1fr);gap:16px;margin-bottom:16px}.esq{display:grid;gap:16px;align-content:stretch}.dir2{display:grid;gap:16px;grid-template-rows:minmax(480px,1fr) auto}
+.vd small{font-size:14px;color:var(--mut)}.vd small.ruim{color:var(--red)}.ic{width:24px;height:24px;flex:none;fill:none;stroke:var(--c,#fff);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sobe,.cai{display:inline-block;font-weight:700;font-size:14px;border-radius:99px;padding:2px 10px;background:#14523d;color:#a5f8d9;border:1px solid #2c8f6e}.cai{background:#4f1f29;color:#ffc3c9;border-color:#93404e}
+.cb{display:flex;align-items:center;gap:10px;justify-content:space-between}.cb>span:not(.tag){line-height:1.25;margin-inline-end:auto}.cb b{font-size:18px;display:block}.tag{border-radius:99px;padding:4px 13px;font-size:14px;font-weight:700;white-space:nowrap}
+#caixa{position:relative;overflow:hidden;background:linear-gradient(180deg,#242424,#3a3631 46%,#54452e 64%,#1c1c1c 70%);display:grid;gap:12px;align-content:space-between;min-height:250px}#caixa>*{position:relative}#caixa>.cena{position:absolute;inset:0;width:100%;height:100%}#caixa select{width:auto;min-height:44px;border-radius:99px;background:#1b1b1bb3;font-size:15px;padding-block:4px}#caixa .g{font-size:42px;font-weight:700;line-height:1.1;display:block;white-space:nowrap}
+#tres{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px}#tres li{font-size:14px;line-height:1.35}#tres b{display:block;font-size:17px}
+#meta{background:linear-gradient(150deg,#333,#181818 70%);border-color:#4d4d4d}#meta .tag{background:#ffcc00;color:#1a1400}#verba{background:linear-gradient(150deg,#333,#181818 72%);border-color:#4d4d4d}#verba .tag{border:1px solid #ffcc00;background:#1a1a1a}
+.med{display:grid;align-items:center;gap:10px;margin-top:4px}#meta .med{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}#verba .med{grid-template-columns:46px minmax(0,1fr) 46px}#verba .med button{border-radius:50%;width:46px;height:46px;padding:0;font-size:25px;line-height:1;background:#262626;border-color:#ffcc00;color:#ffcc00}.med svg{width:100%;max-width:210px;justify-self:center;display:block}.med text{font-family:Figtree,sans-serif;text-anchor:middle;fill:#fff}#verba small,#meta small{color:#c9c9c9}
+.foto{position:relative;overflow:hidden;border-radius:20px;border:1px solid #6d5a3a;min-height:480px;background:linear-gradient(180deg,#202020,#343434);box-shadow:var(--luz)}.foto>img{position:absolute;inset:142px 0 0;width:100%;height:calc(100% - 142px);object-fit:cover;object-position:var(--p,50% 40%);-webkit-mask-image:linear-gradient(transparent,#000 64px);mask-image:linear-gradient(transparent,#000 64px)}.foto::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#11111100 62%,#11111199)}.foto>*{z-index:2}
+#abas{position:absolute;inset:14px 14px auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:#161616c4;border-radius:16px;padding:5px}#abas button{flex:none;border:0;background:none;border-radius:12px}#abas [aria-pressed=true]{background:linear-gradient(135deg,#ffb52e,#e8791e);color:#1c0f00}
+#nos{position:absolute;inset:78px 18px auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}#nos::before{content:"";position:absolute;left:8%;right:8%;top:29px;height:2px;background:#ffcc0080}#nos button{border:0;background:none;padding:0;display:grid;justify-items:center;align-content:start;gap:5px;font-size:14px;line-height:1.2;text-shadow:0 1px 6px #000}#nos i{position:relative;width:60px;height:60px;border-radius:17px;display:grid;place-items:center;font-style:normal;font-size:24px;font-weight:700;background:#2d2d2de8;border:1px solid #a6a6a6}#nos button:last-child i{background:linear-gradient(150deg,#ffcf3a,#e88a1e);color:#1c0f00;border-color:#ffe48a}
+#resp{position:absolute;right:16px;top:206px;bottom:16px;width:68px;border-radius:22px;background:#161616d9;border:1px solid #ffffff2b;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;gap:8px;padding:12px 4px;font-size:13px;line-height:1.2;text-align:center}#resp b{font-size:17px}#resp div{width:11px;border-radius:9px;background:#ffffff2e;display:flex;align-items:end;overflow:hidden}#resp i{width:100%;background:linear-gradient(#ffcf3a,#f0801e);border-radius:9px}
+#base{position:absolute;left:16px;bottom:16px;right:100px;display:flex;flex-wrap:wrap;gap:10px}#base>*{border-radius:99px;background:#161616e0;border:1px solid #ffffff3b;padding:9px 17px;min-height:44px;font-weight:600}#base i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff5a4d;margin-inline-end:9px}
+.bx{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(270px,1fr);gap:16px}#canal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}#canal li{--c:#7f8f89;background:linear-gradient(155deg,#2b2b2b,#171717 70%);border:1px solid #444;border-radius:18px;padding:14px;display:grid;grid-template-columns:auto 1fr;gap:12px 8px;align-items:center}#canal .ro{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 70%,#fff 12%)}#canal .q{justify-self:end;font-size:27px;font-weight:700;line-height:1}#canal p{grid-column:1/-1;font-weight:600;line-height:1.3}#canal small{display:block;font-weight:400;color:#dbe4ee}
+#dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;height:150px;margin-top:12px;font-size:13px;text-align:center;color:var(--mut)}#dias div{display:grid;grid-template-rows:1fr auto;gap:5px}#dias span{align-self:end;display:grid;gap:4px;justify-items:center}#dias b{font-size:13.5px;color:var(--ink)}#dias i{display:block;width:min(24px,80%);border-radius:7px 7px 2px 2px;background:linear-gradient(#a3a3a3,#555)}#dias .hj i{background:linear-gradient(#ffcf3a,#ee7b1c)}#dias .hj b{background:#ffb52e;color:#1c0f00;border-radius:99px;padding:1px 9px}#dias .hj{color:#fff;font-weight:700}
+.gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-bottom:40px}.d2{grid-column:span 2}.d4{grid-column:1/-1}
+#mes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:18px;font-size:14px;text-align:center}#mes div{display:flex;gap:3px;align-items:end;justify-content:center;height:290px;border-bottom:1px solid #525252;margin-bottom:7px}#mes span{width:min(24px,42%);display:grid;font-size:13.5px;font-weight:600;gap:3px}#mes i{border-radius:7px 7px 0 0;background:linear-gradient(#a3a3a3,#555)}#mes .v i{background:linear-gradient(#ffd94a,#e8a400)}
+.leg{display:flex;gap:18px;font-size:14px;margin-top:12px}.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#9a9a9a;margin-inline-end:7px}.leg .v i{background:#ffcc00}
+#fun{display:grid;gap:5px;margin-top:16px}#fun li{display:grid;grid-template-columns:minmax(80px,132px) minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:15px}
+#fun b{justify-self:center;height:38px;min-width:44px;background:linear-gradient(180deg,#c4c4c4,#858585);color:#111;display:grid;place-items:center;font-size:18px;font-weight:800;border-radius:9px}#fun li:last-child b{background:linear-gradient(180deg,#ffd84a,#f0921f);color:#1c0f00}#fun .z b{background:none!important;color:#fff!important;border:1px solid #5b5b5b}
+#fun li>:last-child{color:var(--mut);font-size:14px;text-align:end}#anu{margin-top:14px;font-size:14.5px;color:var(--mut)}
+#fazer{margin-top:8px}#fazer li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15.5px}#fazer li:first-child{border:0}#fazer li>b{font-size:14.5px;line-height:23px}
+#ult li{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}#ult li:first-child{border:0}#ult .av{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 45%,#171717);border:1px solid var(--c)}#ult .lk{font-weight:600;text-decoration:none}#ult small{display:block}
+.pil{--c:#1baf7a;border-radius:99px;padding:4px 13px;font-size:14px;font-weight:600;white-space:nowrap;background:color-mix(in srgb,var(--c) 34%,#171717);border:1px solid color-mix(in srgb,var(--c) 75%,#fff 5%)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:end;padding:12px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}tbody tr:last-child td{border:0}th:first-child,td:first-child{text-align:start;padding-inline-start:0}th{font-size:14px;color:var(--mut);font-weight:600}#tCon,#tCam{border-collapse:separate;border-spacing:0;padding:8px 18px}
+#blocoIa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center;border-color:#a8691c;background:linear-gradient(120deg,#232323,#4a2a0b)}#ia{grid-column:1/-1;white-space:pre-line;border-top:1px solid #8a5a17;padding-top:14px;max-width:80ch}
+.comeco{background:linear-gradient(120deg,#232323 30%,#6b3a0e);border:1px solid #a8691c;padding:22px clamp(18px,3vw,30px);display:grid;gap:12px;border-radius:20px}.comeco h2{font-size:26px}.comeco ol{margin:0;padding-inline-start:22px}#comeco{margin-bottom:16px}
+@media(max-width:1180px){.bx{grid-template-columns:minmax(0,1fr)}.gr{grid-template-columns:repeat(2,minmax(0,1fr))}.d2{grid-column:1/-1}}
+@media(max-width:940px){.casa{grid-template-columns:minmax(0,1fr)}.esq,.dir2{display:contents}.foto{order:1;min-height:440px}#caixa{order:0}#meta{order:2}#verba{order:3}.bx{order:4}}
+@media(max-width:620px){.foto{min-height:590px}.foto>img{inset:262px 0 0;height:calc(100% - 262px)}#nos{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 6px;inset:80px 10px auto}#nos::before{display:none}#resp{top:330px}#canal{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}#blocoIa{grid-template-columns:minmax(0,1fr)}.casa,.gr,.bx{gap:12px}#fun li{grid-template-columns:84px minmax(0,1fr) 40px;font-size:14px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack tr:last-child{border:0}.stack td{display:flow-root;border:0;padding:3px 0 3px 8.4em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.4em;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<section id="v-painel" class="vista" hidden><div class="band">
+ <h1 hidden>Painel</h1><div id="comeco"></div>
+ <div class="casa"><div class="esq">
+  <section class="vd" id="caixa"><svg class="cena" viewBox="0 0 340 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6e4a17"/><stop offset=".3" stop-color="#4e4e4e"/><stop offset="1" stop-color="#1c1c1c"/></linearGradient><radialGradient id="so"><stop stop-color="#ffb765" stop-opacity=".75"/><stop offset="1" stop-color="#ffb765" stop-opacity="0"/></radialGradient></defs><circle cx="282" cy="112" r="62" fill="url(#so)"/><circle cx="282" cy="112" r="16" fill="#ffc987"/><path d="M0 150 46 122 88 146 138 108 190 148 236 124 290 150 340 126V190H0z" fill="#505050"/><path d="M0 168 58 142 112 166 168 138 232 168 288 146 340 164V200H0z" fill="#313131"/><path d="M0 178H340V260H0z" fill="url(#ag)"/><path d="M0 206H340V260H0z" fill="#1a1a1a" opacity=".82"/></svg>
+   <div class="cb"><span><b id="oi"></b><span id="oiN" style="font-size:14px"></span></span><select id="per" aria-label="Período"><option value="mes">Este mês</option><option value="passado">Mês passado</option><option value="7">7 dias</option><option value="30">30 dias</option><option value="90">90 dias</option><option value="ano">Este ano</option><option value="tudo">Tudo</option></select></div><div id="fat"></div><ul id="tres"></ul></section>
+  <section class="vd" id="meta"></section><section class="vd" id="verba"></section></div>
+ <div class="dir2"><section class="foto" aria-label="Leads abertos em cada etapa"><img id="fotoI" alt=""><div id="abas"></div><div id="nos"></div><div id="resp"></div><div id="base"></div></section>
+  <div class="bx"><ul id="canal"></ul><section class="vd"><div id="sema"></div><div id="dias"></div></section></div></div></div>
+ <div class="gr">
+  <section class="vd d2"><h2>Funil de vendas</h2><ul id="fun"></ul><p id="anu"></p></section>
+  <section class="vd d2" id="pend"><h2>O que fazer agora</h2><ul id="fazer"></ul></section>
+  <section class="vd d2"><div class="fila" style="justify-content:space-between;margin-bottom:6px"><h2>Últimos leads</h2><a href="#contatos">Ver todos</a></div><ul id="ult"></ul></section>
+  <section class="vd d2"><h2>Leads e vendas por mês</h2><div id="mes"></div><p class="leg"><span><i></i>Leads</span><span class="v"><i></i>Vendas</span></p></section>
+  <section class="vd d4"><h2 style="margin-bottom:6px">Meta e Google lado a lado</h2><table class="stack"><thead><tr><th>Canal<th>Investido<th>Cliques<th>Leads<th>Custo por lead<th>Vendas<th>Faturamento<th>Retorno</tr></thead><tbody id="canais"></tbody></table></section>
+  <section class="vd d4" id="blocoIa" hidden><div><h2>Análise do período</h2><p class="mut">A IA lê os números e sugere três ações para a semana.</p></div><button type="button" id="bIa" class="am" data-a="analise">Pedir análise</button><div id="ia" hidden></div></section>
+ </div></div>
+</section>
+
+<style>
+.ferr{display:flex;flex-wrap:wrap;gap:10px;padding-block:22px 16px;align-items:center}.ferr h1{font-size:32px;margin-inline-end:auto}.ferr input[type=search]{flex:1 1 200px;max-width:300px}.ferr select{width:auto;max-width:200px}
+.quadro{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(236px,1fr);gap:12px;overflow-x:auto;padding:0 clamp(16px,2vw,28px) 60px;align-items:start;scroll-padding-inline:16px}
+.col{background:linear-gradient(170deg,#252525cc,#191919e6);border:1px solid #414141;border-radius:18px;padding:12px;min-height:300px;display:grid;gap:10px;align-content:start}.col.alvo{outline:3px solid var(--olli)}
+.col header{border-bottom:3px solid #707070;padding-bottom:8px}.col header p{font-size:14px;color:var(--mut)}.col[data-e=fechado] header{border-color:var(--olli)}.col[data-e=perdido] header{border-color:var(--line)}
+.ct{background:#171717;border:1px solid #4d4d4d;border-radius:14px;padding:12px;display:grid;gap:6px;font-size:14.5px;cursor:grab;overflow-wrap:anywhere}.ct.leva{opacity:.4}.ct .lk{font-size:17px;font-weight:700;text-decoration:none}.ct .v{font-size:18px;font-weight:800}
+.ct .fila{gap:6px;margin-top:4px}.ct .fila>*{flex:1 1 auto;padding:6px 10px;font-size:14px}
+@media(max-width:860px){.salvar{bottom:96px;border-radius:14px;padding-inline:10px}}
+@media(max-width:600px){.quadro{grid-auto-columns:80vw;scroll-snap-type:x mandatory}.col{scroll-snap-align:start}.ferr input[type=search]{max-width:none}}
+</style>
+<section id="v-funil" class="vista" hidden>
+ <div class="band ferr"><h1>Funil de vendas</h1><input type="search" id="fB" placeholder="Buscar nome ou cidade" aria-label="Buscar no funil"><select id="fR" aria-label="Responsável"></select><select id="fO" aria-label="Origem"></select></div>
+ <div class="quadro" id="quadro"></div>
+</section>
+
+<section id="v-contatos" class="vista" hidden><div class="band" style="padding-bottom:70px">
+ <div class="ferr"><h1>Contatos</h1><button type="button" class="escreve" data-a="importar">Importar planilha</button><button type="button" id="bExp" data-a="exportar" hidden>Baixar lista</button></div>
+ <div class="ferr" style="padding-top:0"><input type="search" id="cB" placeholder="Nome, telefone, cidade" aria-label="Buscar contato"><select id="cE" aria-label="Etapa"></select><select id="cO" aria-label="Origem"></select><span id="cN" class="mut"></span></div>
+ <table class="stack" id="tCon"><thead><tr><th>Nome<th>WhatsApp<th>Cidade e serviço<th>Origem<th>Etapa<th>Valor<th>Entrou</tr></thead><tbody id="con"></tbody></table></div>
+</section>
+
+<style>
+#tCam td:first-child{max-width:320px;overflow-wrap:anywhere}#tCam .lk{font-size:17px;font-weight:700}.st{display:inline-block;padding:2px 11px;border:1px solid #7f7f7f;border-radius:99px;font-size:13.5px;font-weight:600}.st.ativa{background:var(--olli);color:#111214;border-color:var(--olli)}
+#detalhe{padding-bottom:80px}.passos{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}@media(max-width:940px){.passos{grid-template-columns:minmax(0,1fr)}}
+.passos section{padding:20px}.passos section+section{margin-top:18px}.passos h2{margin-bottom:12px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.f2 .t{grid-column:1/-1}@media(max-width:520px){.f2 label{grid-column:1/-1}.f2 .m{grid-column:auto}}
+.ck{display:flex;gap:11px;align-items:start;font-weight:500;padding:9px 0;border-top:1px solid var(--line)}.ck:first-child{border:0}.ck input{width:22px;min-height:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#ffcc00}
+.copia{border:1px solid #525252;background:#141414;border-radius:12px;padding:12px;overflow-wrap:anywhere;font-size:15px;margin-bottom:10px}.salvar{position:sticky;bottom:0;background:#222222;padding-block:12px;border-top:1px solid var(--line);z-index:2}
+#mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:12px;margin-bottom:18px}#mini b{display:block;font-size:22px;font-weight:800;white-space:nowrap}#mini span{font-size:14px;color:var(--mut)}
+.lim{color:var(--red)!important}.pg,.pm{display:none!important}.google .pg,.meta .pm{display:grid!important}
+</style>
+<section id="v-campanhas" class="vista" hidden><div class="band">
+ <div id="listaCam"><div class="ferr"><h1>Campanhas</h1><select id="kPer" aria-label="Período"></select><button type="button" class="escreve" data-a="importar">Importar relatório</button><button type="button" class="pr escreve" data-a="novaCamp">Nova campanha</button></div>
+ <table class="stack" id="tCam"><thead><tr><th>Campanha<th>Situação<th>Verba por dia<th>Investido<th>Cliques<th>CTR<th>Leads<th>Custo por lead<th>Vendas<th>Retorno</tr></thead><tbody id="cam"></tbody></table><div id="camVazio" style="padding-bottom:60px"></div></div>
+ <div id="detalhe" hidden><div class="ferr"><button type="button" data-a="voltaCamp">Voltar</button><h1 id="dNome"></h1><span id="dSt" class="st"></span><button type="button" class="escreve" data-a="apagaCamp">Apagar</button></div>
+ <div class="passos"><div>
+  <section><div class="fila" style="margin-bottom:12px"><h2 style="margin:0 auto 0 0">Planejar</h2><button type="button" id="bEsc" class="am escreve" data-a="escrever" hidden>Escrever anúncio com IA</button></div>
+  <form id="campForm" class="f2">
+   <label class="t">Nome da campanha<input id="kNome" required maxlength="90"><small>Use o mesmo nome no Meta ou no Google, para o relatório casar sozinho.</small></label>
+   <label class="m">Onde anuncia<select id="kPlat"><option value="meta">Meta (Instagram e Facebook)</option><option value="google">Google Ads</option></select></label>
+   <label class="m">Situação<select id="kStatus"></select></label>
+   <label class="m">Objetivo<input id="kObj" list="objs" maxlength="80"></label>
+   <label class="m">Serviço anunciado<input id="kServ" list="servs" maxlength="80"></label>
+   <label class="m">Verba por dia (R$)<input id="kVerba" inputmode="decimal" maxlength="12"></label>
+   <label class="m">Raio em volta (km)<input id="kRaio" inputmode="numeric" maxlength="4"></label>
+   <label class="m">Começa<input id="kIni" type="date"></label><label class="m">Termina<input id="kFim" type="date"></label>
+   <label class="t">Cidades<input id="kCid" maxlength="300"></label>
+   <label class="t pm">Público<textarea id="kPub" maxlength="1200"></textarea></label>
+   <label class="t">Títulos, um por linha<textarea id="kTit" maxlength="2000"></textarea><small id="lTit"></small></label>
+   <label class="t">Textos, um por linha<textarea id="kTxt" maxlength="5000" style="min-height:150px"></textarea><small id="lTxt"></small></label>
+   <label class="t pg">Palavras-chave, uma por linha<textarea id="kPal" maxlength="3000"></textarea><small>“Entre aspas” é correspondência de frase, [entre colchetes] é exata.</small></label>
+   <label class="t pg">Palavras negativas, uma por linha<textarea id="kNeg" maxlength="3000"></textarea><small>Quem buscar isso não vê o anúncio, e você não paga pelo clique.</small></label>
+   <label class="m">Para onde leva<select id="kDest"><option value="zap">WhatsApp</option><option value="form">Formulário da plataforma</option><option value="site">Site</option></select></label>
+   <label class="m" id="lSite">Endereço do site<input id="kSite" type="url" placeholder="https://" maxlength="300"></label>
+   <div class="t fila salvar escreve"><button class="pr">Salvar campanha</button><span id="sujo" class="mut" role="status"></span></div>
+  </form></section></div>
+ <div>
+  <section><h2>Publicar</h2><div id="chk"></div><div class="fila" style="margin-top:14px"><button type="button" data-a="copiaPlano">Copiar plano completo</button><a class="bt" id="abreGer" target="_blank" rel="noopener"></a></div></section>
+  <section><h2>Receber os leads</h2><div id="rastro"></div><ul id="leadsCamp"></ul></section>
+  <section><h2>Medir</h2><div id="mini"></div>
+   <form id="resForm" class="f2 escreve"><label class="m">De<input id="rIni" type="date" required></label><label class="m">Até<input id="rFim" type="date"></label><label class="m">Gasto (R$)<input id="rGasto" inputmode="decimal" required></label><label class="m">Impressões<input id="rImpr" inputmode="numeric"></label><label class="m">Cliques<input id="rCliq" inputmode="numeric"></label><label class="m">Resultados na plataforma<input id="rConv" inputmode="numeric"></label><button class="t">Lançar resultado</button></form>
+   <ul id="resLista" style="margin-top:12px"></ul></section>
+ </div></div></div>
+</div></section>
+
+<section id="v-equipe" class="vista" hidden><div class="band" style="padding-block:24px 70px">
+ <h1 style="font-size:32px;margin-bottom:20px">Equipe e metas</h1>
+ <div class="passos"><div><section><h2>Metas do mês</h2><form id="cfgForm" class="f2">
+  <label class="m">Verba de anúncio (R$)<input id="gVerba" inputmode="decimal"></label><label class="m">Leads<input id="gLeads" inputmode="numeric"></label>
+  <label class="m">Vendas fechadas<input id="gVendas" inputmode="numeric"></label><label class="m">Custo máximo por lead (R$)<input id="gCpl" inputmode="decimal"><small>Acima disso, o painel avisa.</small></label>
+  <label class="t">WhatsApp que recebe os leads<input id="gZap" inputmode="tel" maxlength="20" placeholder="62 9…"></label>
+  <label class="t">Quem atende, um nome por linha<textarea id="gEq" maxlength="400"></textarea></label>
+  <button class="t pr escreve">Salvar metas e equipe</button></form></section></div>
+ <div><section><h2>Quem pode entrar</h2><p>Esta é uma demonstração. No gerenciador de verdade, só entra quem tiver o e-mail liberado, e os leads ficam protegidos.</p></section><section><h2>Números do Meta e do Google</h2><p>Hoje entram pelo relatório da plataforma, em arquivo CSV, ou digitados na campanha. O arquivo pode ser importado de novo quantas vezes quiser: o mesmo dia é trocado, não somado.</p><p style="margin-top:14px"><button type="button" class="escreve" data-a="importar">Importar relatório</button></p></section></div></div>
+</div></section>
+
+<style>
+dialog{border:var(--borda);border-radius:22px;background:linear-gradient(160deg,#252525,#161616 60%);color:var(--ink);width:min(680px,calc(100vw - 20px));max-height:calc(100dvh - 28px);padding:22px;box-shadow:0 20px 70px #000c,0 0 40px #0005}dialog::backdrop{background:#0a0a0ad0}dialog h2{font-size:26px;margin-bottom:14px}
+.fim{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}.fim .e{margin-inline-end:auto}
+#lMais{border-top:1px solid #5b5b5b;margin-top:20px;padding-top:16px;display:grid;gap:14px}#zaps a{font-size:14.5px}#hist li{border-top:1px solid var(--line);padding:9px 0;overflow-wrap:anywhere;white-space:pre-line}#hist small{display:block;color:var(--mut);font-size:13.5px}
+#mod{display:grid;gap:8px}#mod button{text-align:start;display:grid;place-items:start;padding:14px}#mod small{font-weight:400;color:var(--mut);font-size:14.5px}
+#impR{display:grid;gap:12px;margin-top:14px}#impR .li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,210px);gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:10px}@media(max-width:520px){#impR .li{grid-template-columns:minmax(0,1fr)}}
+#aviso{position:fixed;inset:auto 16px 18px;margin:auto;width:fit-content;max-width:min(580px,calc(100vw - 32px));background:#f4f8ff;color:#171717;border-radius:14px;padding:12px 16px;display:flex;gap:14px;align-items:center;z-index:9}#aviso button{background:none;border-color:#171717;min-height:36px;padding:4px 10px;flex:none}
+</style>
+<datalist id="servs"></datalist><datalist id="objs"><option value="Conversas no WhatsApp"><option value="Cadastros"><option value="Reconhecimento na região"><option value="Pesquisa: pedidos de orçamento"><option value="Remarketing"></datalist>
+<dialog id="dLead" tabindex="-1" style="outline:0"><h2 id="tLead"></h2><form class="f2" id="leadForm">
+ <label class="t">Nome<input id="lNome" required maxlength="90"></label>
+ <label class="m">WhatsApp<input id="lTel" inputmode="tel" maxlength="24" placeholder="62 9…"></label><label class="m">E-mail<input id="lEmail" type="email" maxlength="120"></label>
+ <label class="m">Cidade<input id="lCidade" maxlength="80"></label><label class="m">O que precisa<input id="lServico" list="servs" maxlength="100"></label>
+ <label class="m">Campanha<select id="lCamp"></select></label><label class="m" id="lbOri">Como chegou<select id="lOrigem"></select></label>
+ <label class="m">Etapa<select id="lEtapa"></select></label><label class="m">Valor do orçamento (R$)<input id="lValor" inputmode="decimal" maxlength="16"></label>
+ <label class="m">Responsável<select id="lResp"></select></label><label class="m">Entrou em<input id="lEntrada" type="date"></label>
+ <label class="t">Próximo passo<input id="lPTxt" maxlength="160" placeholder="Ligar, medir, mandar orçamento"></label>
+ <label class="m">Dia<input id="lPData" type="date"></label><label class="m">Hora<input id="lPHora" type="time"></label>
+ <label class="t">Observações<textarea id="lObs" maxlength="3000"></textarea></label>
+ <div class="fim"><button type="button" class="e escreve" id="lDel" data-a="apagaLead">Apagar</button><button type="button" data-a="fechar">Fechar</button><button class="pr escreve">Salvar</button></div></form>
+ <div id="lMais"><div id="zapBloco"><h3 style="margin-bottom:9px">Chamar no WhatsApp com a mensagem pronta</h3><div class="fila" id="zaps"></div></div>
+ <form id="notaForm" class="fila escreve"><input id="lNota" style="flex:1 1 220px;width:auto" placeholder="O que aconteceu no atendimento" aria-label="Nova anotação" maxlength="1500" required><button>Anotar</button></form><ul id="hist"></ul></div></dialog>
+
+<dialog id="dEtapa"><h2 id="tEtapa"></h2><form class="f2" id="etapaForm"><label class="m" id="eV">Valor fechado (R$)<input id="eValor" inputmode="decimal"></label><label class="m" id="eD">Fechou em<input id="eData" type="date"></label><label class="t" id="eM">Por que perdeu<select id="eMotivo"><option>Preço</option><option>Não respondeu mais</option><option>Fechou com outro</option><option>Adiou o projeto</option><option>Fora da região</option><option>Não era cliente</option><option>Outro</option></select></label><div class="fim"><button type="button" data-a="fechar">Cancelar</button><button class="pr">Confirmar</button></div></form></dialog>
+<dialog id="dMod"><h2>Nova campanha</h2><div id="mod"></div><div class="fim" style="margin-top:14px"><button type="button" data-a="fechar">Cancelar</button></div></dialog>
+<dialog id="dImp"><h2>Importar planilha</h2><p>Escolha um arquivo CSV. Serve o relatório de campanhas do Meta ou do Google Ads, e também a lista de leads baixada do formulário.</p><p style="margin-top:14px"><input type="file" id="arq" accept=".csv,.tsv,.txt,text/csv" aria-label="Arquivo CSV"></p><div id="impR"></div><div class="fim" style="margin-top:16px"><button type="button" data-a="fechar">Cancelar</button><button type="button" class="pr" id="bImp" data-a="confirmaImp" hidden>Importar</button></div></dialog>
+<div id="aviso" role="status" hidden><span></span><button type="button" hidden>Desfazer</button></div>
+<script src="calc.js"></script><script src="dados.js"></script><script src="app.js"></script>
+</body></html>
